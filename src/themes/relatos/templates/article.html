@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ article.title|e }} — {{ SITENAME|e }}{% endblock %}
+{% block title %}{{ article.title|e }} — {{ AUTHOR|e }}{% endblock %}
 {% block description %}{{ (article.metadata.get('subtitulo') or RELATOS_DESCRIPTION)|e }}{% endblock %}
 {% block content %}
 <header class="chapter-banner">
