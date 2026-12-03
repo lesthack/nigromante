@@ -7,7 +7,7 @@ STATIC_PATHS = ["images", "audio"]
 ARTICLE_URL = "relatos/{slug}/"
 ARTICLE_SAVE_AS = "relatos/{slug}/index.html"
 OUTPUT_PATH = str(ROOT / "output-relatos")  # noqa: F405
-PLUGINS = []
+PLUGINS = ["optimize_images"]
 
 RELATOS_SUBTITLE = "Una colección de relatos"
 RELATOS_DESCRIPTION = "Historias independientes para leer y descubrir."

@@ -1,3 +1,4 @@
+import io
 import os
 import subprocess
 import sys
@@ -5,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -206,3 +208,51 @@ def test_stories_social_metadata_uses_banner_and_fallback(tmp_path):
     assert article["twitter:image"] == article["og:image"]
     assert fallback["og:image"] == home["og:image"]
     assert fallback["og:description"] == home["og:description"]
+
+
+@pytest.mark.parametrize("config,content_dir", [
+    ("publishrelatosconf.py", "relatos"),
+    ("publishconf.py", "chapters"),
+])
+@pytest.mark.parametrize("extension,format_name", [
+    ("jpg", "JPEG"), ("png", "PNG"), ("webp", "WEBP"),
+])
+def test_images_are_optimized_from_original_on_each_build(tmp_path, config, content_dir, extension, format_name):
+    buffer = io.BytesIO()
+    Image.new("RGB", (2400, 1200), (37, 100, 180)).save(buffer, format=format_name)
+    original = buffer.getvalue()
+    filename = f"images/portada.{extension}"
+    result, output = generate(
+        tmp_path, {}, config=config, content_dir=content_dir, static_files={filename: original},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    source = tmp_path / "content" / filename
+    destination = output / filename
+    assert source.read_bytes() == original
+    with Image.open(destination) as image:
+        assert image.size == (2000, 1000)
+        assert image.format == format_name
+    first_build = destination.read_bytes()
+    result = subprocess.run(
+        [sys.executable, "-m", "pelican", str(tmp_path / "content"),
+         "-s", str(ROOT / config), "-o", str(output)],
+        cwd=ROOT, text=True, capture_output=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert destination.read_bytes() == first_build
+    assert source.read_bytes() == original
+
+
+def test_unsupported_and_animated_images_are_unchanged(tmp_path):
+    buffer = io.BytesIO()
+    frames = [Image.new("RGB", (4, 4), color) for color in ("red", "blue")]
+    frames[0].save(buffer, format="WEBP", save_all=True, append_images=frames[1:], duration=100)
+    animated = buffer.getvalue()
+    svg = b'<svg xmlns="http://www.w3.org/2000/svg"></svg>'
+    result, output = generate(
+        tmp_path, {}, config="publishrelatosconf.py", content_dir="relatos",
+        static_files={"images/animado.webp": animated, "images/icono.svg": svg},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (output / "images/animado.webp").read_bytes() == animated
+    assert (output / "images/icono.svg").read_bytes() == svg

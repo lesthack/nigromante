@@ -39,7 +39,9 @@ DISPLAY_PAGES_ON_MENU = False
 DELETE_OUTPUT_DIRECTORY = False
 
 PLUGIN_PATHS = [str(ROOT / "plugins")]
-PLUGINS = ["chapters"]
+PLUGINS = ["chapters", "optimize_images"]
+IMAGE_MAX_WIDTH = 2000
+IMAGE_QUALITY = 82
 
 NOVEL_SUBTITLE = "Antología de cuentos y relatos"
 NOVEL_SYNOPSIS = (

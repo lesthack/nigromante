@@ -81,6 +81,12 @@ La vista previa se genera en `output-relatos-dev/` y la publicación en `output-
 
 Al compartir la portada o un relato se generan metadatos Open Graph y Twitter Cards. `RELATOS_SOCIAL_IMAGE` en `relatosconf.py` determina la imagen visible en la portada y la alternativa para relatos sin `Banner`; por defecto usa `images/main.jpeg`. Ajusta también `RELATOS_IMAGE_ALT` para describir la imagen a quienes usan lectores de pantalla. El subtítulo del relato se usa como descripción, o la descripción general si no tiene subtítulo. Usa `SITEURL` con la dirección pública completa al generar el sitio: las redes necesitan URLs absolutas y acceso público a las imágenes. Pueden conservar vistas previas anteriores en caché.
 
+### Optimización de imágenes
+
+Al generar novela o relatos, tanto en desarrollo como en producción, se optimizan las copias JPEG, PNG y WebP de `content/images/`. Se conservan las rutas, los formatos y los originales; los archivos animados y los formatos no compatibles se copian sin cambios. Las imágenes de más de 2000 píxeles de ancho se reducen proporcionalmente. `IMAGE_MAX_WIDTH` e `IMAGE_QUALITY` en `pelicanconf.py` permiten cambiar el ancho máximo y la calidad JPEG/WebP (1–100). Para imágenes que no necesitan reducirse se conserva el original si comprimirlo no reduce su tamaño.
+
+La optimización reduce el peso servido desde la salida, no el tamaño de las imágenes originales en el repositorio. Si se cambia una imagen manteniendo su URL, los navegadores o redes sociales pueden seguir mostrando una versión en caché.
+
 ## Editar la novela
 
 En `pelicanconf.py` puedes cambiar `SITENAME`, `AUTHOR`, `NOVEL_SUBTITLE`, `NOVEL_SYNOPSIS`, `NOVEL_COVER` y `NOVEL_COVER_ALT`. Las imágenes propias van en `content/images/`; usa rutas como `images/portada.jpg` en los metadatos.
