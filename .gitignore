@@ -16,5 +16,5 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
-pelican/output/
-pelican/output-dev/
+src/output/
+src/output-dev/
