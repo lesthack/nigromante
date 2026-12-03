@@ -1,0 +1,20 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Prototipo de referencia, fuera del repositorio
+/base/
+
+# Python y sitio generado por Pelican
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+pelican/output/
+pelican/output-dev/

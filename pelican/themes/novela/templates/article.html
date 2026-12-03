@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — {{ SITENAME }}{% endblock %}
+{% block description %}{{ article.metadata.get('subtitulo', NOVEL_SYNOPSIS) }}{% endblock %}
+{% block content %}
+<header class="chapter-banner">
+  {% if article.metadata.get('banner') %}
+  <img class="banner-image" src="{{ SITEURL }}/{{ article.metadata.banner }}" alt="">
+  {% endif %}
+  <div class="banner-overlay"></div>
+  <div class="reading-width banner-content">
+    <p class="eyebrow">{% if article.metadata.get('volumen') %}{{ article.metadata.volumen }} // {% endif %}Capítulo {{ article.metadata.get('orden', '') }}{% if article.status == 'draft' %} // Borrador{% endif %}</p>
+    <h1>{{ article.title }}</h1>
+    {% if article.metadata.get('subtitulo') %}<p class="subtitle">{{ article.metadata.subtitulo }}</p>{% endif %}
+  </div>
+</header>
+<article class="reading-width prose" aria-label="Contenido de {{ article.title }}">
+  {{ article.content }}
+</article>
+<nav class="reading-width chapter-navigation" aria-label="Navegación entre capítulos">
+  <div class="end-mark"><span>Fin del capítulo</span></div>
+  {% if article.chapter_order is defined %}
+  <div class="navigation-grid">
+    {% if article.previous_chapter %}
+    <a class="chapter-link" href="{{ SITEURL }}/{{ article.previous_chapter.url }}"><span class="eyebrow">← Anterior</span><strong>{{ article.previous_chapter.title }}</strong></a>
+    {% else %}<span class="chapter-link disabled"><span class="eyebrow">← Inicio</span>Primera entrega</span>{% endif %}
+    {% if article.next_chapter %}
+    <a class="chapter-link next" href="{{ SITEURL }}/{{ article.next_chapter.url }}"><span class="eyebrow">Siguiente →</span><strong>{{ article.next_chapter.title }}</strong></a>
+    {% else %}<span class="chapter-link disabled next"><span class="eyebrow">Fin →</span>Última entrega publicada</span>{% endif %}
+  </div>
+  {% endif %}
+  <a class="button index-link" href="{{ SITEURL }}/#indice">Índice de la novela</a>
+</nav>
+{% endblock %}

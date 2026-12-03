@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lector-novela"
+version = "0.1.0"
+description = "Sitio estático para publicar una novela por capítulos"
+requires-python = ">=3.10"
+dependencies = [
+    "pelican>=4.9,<5",
+    "Markdown>=3.5,<4",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7,<9"]
+
+[tool.setuptools]
+py-modules = []
