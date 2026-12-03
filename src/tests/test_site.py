@@ -195,9 +195,7 @@ def test_stories_social_metadata_uses_banner_and_fallback(tmp_path):
     assert home["og:url"] == base + "/"
     assert home["og:image"] == base + "/images/main.jpeg"
     home_html = (output / "index.html").read_text(encoding="utf-8")
-    assert 'class="collection-image"' in home_html
-    assert f'src="{base}/images/main.jpeg"' in home_html
-    assert 'alt="Escritorio de estudio con libros, instrumentos y un cuaderno abierto"' in home_html
+    assert 'class="collection-image"' not in home_html
     assert home["twitter:card"] == "summary_large_image"
     assert home["twitter:image"] == home["og:image"]
     assert article["og:type"] == "article"

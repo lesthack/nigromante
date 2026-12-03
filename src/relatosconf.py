@@ -12,4 +12,3 @@ PLUGINS = ["optimize_images"]
 RELATOS_SUBTITLE = "Una colección de relatos"
 RELATOS_DESCRIPTION = "Historias independientes para leer y descubrir."
 RELATOS_SOCIAL_IMAGE = "images/main.jpeg"
-RELATOS_IMAGE_ALT = "Escritorio de estudio con libros, instrumentos y un cuaderno abierto"

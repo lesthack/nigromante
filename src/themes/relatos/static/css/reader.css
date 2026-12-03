@@ -31,7 +31,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .site-header nav a { text-decoration: none; }
 .site-header nav a:hover { text-decoration: underline; }
 .layout { max-width: 64rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
-.collection-image { display: block; width: 100%; height: clamp(12rem, 35vw, 24rem); margin-top: clamp(1.5rem, 4vw, 3rem); object-fit: cover; object-position: center; border: 1px solid var(--border); }
 .collection-intro { padding: clamp(2rem, 5vw, 3rem) 0 4rem; max-width: 46rem; }
 .book-intro { display: grid; grid-template-columns: minmax(10rem, 15rem) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: 4rem; }
 .book-cover { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(100%); border: 1px solid var(--border); padding: .35rem; }

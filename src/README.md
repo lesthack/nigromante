@@ -79,7 +79,7 @@ SITEURL=https://ejemplo.com/relatos make build-relatos
 
 La vista previa se genera en `output-relatos-dev/` y la publicación en `output-relatos/`, separadas del modo novela. No publiques la vista previa. Como en novela, la salida de producción no se limpia automáticamente: revisa páginas antiguas después de renombrar o eliminar relatos.
 
-Al compartir la portada o un relato se generan metadatos Open Graph y Twitter Cards. `RELATOS_SOCIAL_IMAGE` en `relatosconf.py` determina la imagen visible en la portada y la alternativa para relatos sin `Banner`; por defecto usa `images/main.jpeg`. Ajusta también `RELATOS_IMAGE_ALT` para describir la imagen a quienes usan lectores de pantalla. El subtítulo del relato se usa como descripción, o la descripción general si no tiene subtítulo. Usa `SITEURL` con la dirección pública completa al generar el sitio: las redes necesitan URLs absolutas y acceso público a las imágenes. Pueden conservar vistas previas anteriores en caché.
+Al compartir la portada o un relato se generan metadatos Open Graph y Twitter Cards. `RELATOS_SOCIAL_IMAGE` en `relatosconf.py` determina la imagen al compartir la portada y la alternativa para relatos sin `Banner`; por defecto usa `images/main.jpeg`. El subtítulo del relato se usa como descripción, o la descripción general si no tiene subtítulo. Usa `SITEURL` con la dirección pública completa al generar el sitio: las redes necesitan URLs absolutas y acceso público a las imágenes. Pueden conservar vistas previas anteriores en caché.
 
 ### Optimización de imágenes
 

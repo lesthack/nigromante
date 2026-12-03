@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "a9f13badf5aa7934",
+    "type": "split",
+    "children": [
+      {
+        "id": "4150eee4288eec47",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6d37b1269b6f8b9b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "content/relatos/salvatierra.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "salvatierra"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "c22c9dc4dde23062",
+    "type": "split",
+    "children": [
+      {
+        "id": "7b8af69a257aeab6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ff867431b0073d9a",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "909aedd364740b71",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "62642ce2684c8671",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f28f90dc1bd8caea",
+    "type": "split",
+    "children": [
+      {
+        "id": "883d2a1aacd2bc89",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "33e8f2c8c92a1bbd",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "content/relatos/salvatierra.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "4f6985e0c6ac04a7",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "content/relatos/salvatierra.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "33950dbf2b2dfbe3",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "babf5d6e00b17e80",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "775219a3b0ca4272",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "content/relatos/salvatierra.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "6d37b1269b6f8b9b",
+  "lastOpenFiles": [
+    "content/relatos/mas-alla-de-grum.md",
+    "content/relatos/la-eterna-busqueda.md",
+    "content/relatos/el-evangelio-de-judas.md",
+    "content/relatos/aquel-que-come-con-ira.md",
+    "content/relatos/1954.md",
+    "content/relatos/196⌏.md",
+    "output-relatos-dev/images/tmpdhvxkt7e",
+    "output-relatos-dev/images/tmpvbv4p9hi",
+    "output-relatos-dev/images/tmpz947gzbe",
+    "output-relatos-dev/images/tmpisxmm391",
+    "output-relatos-dev/images/tmptnibb6pr",
+    "output-relatos-dev/images/tmpw6m2u1xf",
+    "output-relatos-dev/images/tmpcd43jkhp",
+    "output-relatos-dev/images/tmp8csgblil",
+    "output-relatos-dev/images/tmpid7dt80d",
+    "output-relatos-dev/images/tmpnaw16pjy",
+    "output-relatos-dev/images/196⌏.jpeg",
+    "content/images/196⌏.jpeg",
+    "content/relatos/salvatierra.md",
+    "output-relatos-dev/images/1954.jpeg",
+    "content/images/1954.jpeg",
+    "output-relatos-dev/images/la-eterna-busqueda.jpg",
+    "content/images/la-eterna-busqueda.jpg",
+    "output-relatos-dev/images/el-evangelio-de-judas.jpg",
+    "content/images/el-evangelio-de-judas.jpg",
+    "output-relatos-dev/images/aquel-que-come-con-ira.jpg",
+    "content/images/aquel-que-come-con-ira.jpg",
+    "content/chapters/02-esclusa.md",
+    "README.md",
+    "content/chapters/01-deriva.md"
+  ]
+}

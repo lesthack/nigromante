@@ -1,9 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
 <section class="layout" id="coleccion">
-  {% if RELATOS_SOCIAL_IMAGE %}
-  <img class="collection-image" src="{{ (SITEURL ~ '/' ~ RELATOS_SOCIAL_IMAGE)|e }}" alt="{{ RELATOS_IMAGE_ALT|e }}">
-  {% endif %}
   <div class="collection-intro">
     <p class="eyebrow">Archivo de lectura // Relatos</p>
     <h1>{{ SITENAME }}</h1>
