@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="layout" id="coleccion">
+  {% if RELATOS_SOCIAL_IMAGE %}
+  <img class="collection-image" src="{{ (SITEURL ~ '/' ~ RELATOS_SOCIAL_IMAGE)|e }}" alt="{{ RELATOS_IMAGE_ALT|e }}">
+  {% endif %}
+  <div class="collection-intro">
+    <p class="eyebrow">Archivo de lectura // Relatos</p>
+    <h1>{{ SITENAME }}</h1>
+    <p class="subtitle">{{ RELATOS_SUBTITLE }}</p>
+    <p class="book-author">Por {{ AUTHOR }}</p>
+    <p class="synopsis">{{ RELATOS_DESCRIPTION }}</p>
+  </div>
+</section>
+<section class="chapter-index layout" id="indice" aria-labelledby="index-title">
+  <div class="section-heading">
+    <div><p class="eyebrow">Archivo de historias</p><h2 id="index-title">Relatos</h2></div>
+    <span class="eyebrow">{{ articles|length }} relatos</span>
+  </div>
+  {% if articles %}
+  <ol class="chapter-list">
+    {% for story in articles %}
+    <li>
+      <a href="{{ SITEURL }}/{{ story.url }}">
+        <span class="eyebrow">{{ story.date.strftime('%d/%m/%Y') }}</span>
+        <span class="chapter-title">{{ story.title }}</span>
+        {% if story.metadata.get('subtitulo') %}<span class="chapter-subtitle">{{ story.metadata.subtitulo }}</span>{% endif %}
+        <span class="chapter-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  {% else %}<p>Aún no hay relatos publicados.</p>{% endif %}
+</section>
+{% endblock %}

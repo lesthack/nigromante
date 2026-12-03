@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --surface: #f5f5f5;
+  --text: #171717;
+  --muted: #555;
+  --border: #d8d8d8;
+  --fade: rgba(255, 255, 255, .92);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --surface: #161616;
+    --text: #ededed;
+    --muted: #aaa;
+    --border: #303030;
+    --fade: rgba(10, 10, 10, .92);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Georgia, "Times New Roman", serif; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.site-header { position: sticky; top: 0; z-index: 3; background: var(--bg); border-bottom: 1px solid var(--border); }
+.header-inner { max-width: 72rem; min-height: 3.75rem; margin: auto; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand, .site-header nav, .eyebrow, .button, .site-footer { font-family: ui-monospace, "Courier New", monospace; }
+.brand { font-size: .78rem; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.brand-mark { font-size: 1.2rem; vertical-align: middle; }
+.site-header nav { display: flex; gap: 1.2rem; font-size: .75rem; white-space: nowrap; }
+.site-header nav a { text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+.layout { max-width: 64rem; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+.collection-image { display: block; width: 100%; height: clamp(12rem, 35vw, 24rem); margin-top: clamp(1.5rem, 4vw, 3rem); object-fit: cover; object-position: center; border: 1px solid var(--border); }
+.collection-intro { padding: clamp(2rem, 5vw, 3rem) 0 4rem; max-width: 46rem; }
+.book-intro { display: grid; grid-template-columns: minmax(10rem, 15rem) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-top: clamp(3rem, 8vw, 6rem); padding-bottom: 4rem; }
+.book-cover { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: grayscale(100%); border: 1px solid var(--border); padding: .35rem; }
+.eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; line-height: 1.6; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.08; margin-bottom: .6rem; }
+.subtitle { font-size: 1.05rem; line-height: 1.5; color: var(--muted); }
+.book-author { margin: 1.5rem 0; padding: .8rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: .85rem; }
+.synopsis { line-height: 1.8; max-width: 36rem; }
+.button { display: inline-block; padding: .8rem 1rem; border: 1px solid var(--text); font-size: .75rem; text-decoration: none; text-transform: uppercase; letter-spacing: .06em; }
+.primary { background: var(--text); color: var(--bg); }
+.chapter-index { padding-bottom: 5rem; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--text); }
+.section-heading h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+.chapter-list { padding: 0; margin: 0; list-style: none; }
+.chapter-list li { border-bottom: 1px solid var(--border); }
+.chapter-list a { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: 1.35rem 2rem 1.35rem .4rem; text-decoration: none; }
+.chapter-list a:hover { background: var(--surface); }
+.chapter-title { font-size: 1.25rem; }
+.chapter-subtitle { color: var(--muted); font-size: .9rem; }
+.chapter-arrow { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); }
+.reading-width { width: min(100%, 46rem); margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+.chapter-banner { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+.banner-image, .banner-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.banner-image { object-fit: cover; filter: grayscale(100%); }
+.banner-overlay { background: linear-gradient(to bottom, var(--fade), var(--bg)); }
+.banner-content { position: relative; padding-top: 5rem; padding-bottom: 2rem; }
+.banner-content h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.banner-content .subtitle { margin-bottom: 0; }
+.audio-section { padding-top: 2rem; }
+.audio-section audio { display: block; width: 100%; }
+.audio-fallback { margin: .6rem 0 0; color: var(--muted); font-size: .85rem; }
+.prose { padding-top: 3rem; padding-bottom: 2rem; font-size: 1.125rem; line-height: 1.9; overflow-wrap: break-word; }
+.prose p { margin: 0 0 1.2em; }
+.prose blockquote { margin: 0 0 2.25em; padding: 1em 1.2em; border-block: 1px solid var(--border); color: var(--muted); font-style: italic; }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose img { display: block; max-width: 100%; height: auto; margin: 2rem auto; }
+.prose hr { width: 4rem; margin: 3rem auto; border: 0; border-top: 1px solid var(--border); }
+.chapter-navigation { padding-bottom: 5rem; }
+.end-mark { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; color: var(--muted); font: .7rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .12em; }
+.end-mark::before, .end-mark::after { content: ""; height: 1px; background: var(--border); flex: 1; }
+.navigation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.chapter-link { min-height: 6rem; display: flex; flex-direction: column; gap: .6rem; padding: 1rem; border: 1px solid var(--border); background: var(--surface); text-decoration: none; }
+a.chapter-link:hover { border-color: var(--text); }
+.chapter-link.next { text-align: right; }
+.chapter-link.disabled { color: var(--muted); background: var(--bg); }
+.index-link { margin-top: 1.5rem; border-color: var(--border); }
+.site-footer { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); padding: 1.5rem; color: var(--muted); font-size: .7rem; }
+@media (max-width: 600px) {
+  .header-inner { padding: 0 1rem; }
+  .brand { max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .book-intro { grid-template-columns: 1fr; }
+  .book-cover { max-width: 12rem; }
+  .navigation-grid { grid-template-columns: 1fr; }
+  .chapter-link.next { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

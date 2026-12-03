@@ -44,12 +44,12 @@ jobs:
         working-directory: src
         env:
           SITEURL: ${{ steps.pages.outputs.base_url }}
-        run: make build
+        run: make build-relatos
 
       - name: Preparar sitio para publicación
         uses: actions/upload-pages-artifact@v3
         with:
-          path: src/output
+          path: src/output-relatos
 
   deploy:
     needs: build

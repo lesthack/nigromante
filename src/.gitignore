@@ -3,5 +3,7 @@ __pycache__/
 *.py[cod]
 output/
 output-dev/
+output-relatos/
+output-relatos-dev/
 .pytest_cache/
 *.egg-info/

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ DEFAULT_LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITENAME|e }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ RELATOS_DESCRIPTION|e }}{% endblock %}">
+  {% set social_title = article.title ~ ' — ' ~ SITENAME if article is defined else SITENAME %}
+  {% set social_description = (article.metadata.get('subtitulo') or RELATOS_DESCRIPTION) if article is defined else RELATOS_DESCRIPTION %}
+  {% set social_image = (article.metadata.get('banner') or RELATOS_SOCIAL_IMAGE) if article is defined else RELATOS_SOCIAL_IMAGE %}
+  {% set social_url = SITEURL ~ '/' ~ article.url if article is defined else SITEURL ~ '/' %}
+  <meta property="og:type" content="{{ 'article' if article is defined else 'website' }}">
+  <meta property="og:site_name" content="{{ SITENAME|e }}">
+  <meta property="og:title" content="{{ social_title|e }}">
+  <meta property="og:description" content="{{ social_description|e }}">
+  <meta property="og:url" content="{{ social_url|e }}">
+  {% if social_image %}<meta property="og:image" content="{{ (SITEURL ~ '/' ~ social_image)|e }}">{% endif %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if social_image else 'summary' }}">
+  <meta name="twitter:title" content="{{ social_title|e }}">
+  <meta name="twitter:description" content="{{ social_description|e }}">
+  {% if social_image %}<meta name="twitter:image" content="{{ (SITEURL ~ '/' ~ social_image)|e }}">{% endif %}
+  <link rel="stylesheet" href="{{ SITEURL }}/theme/css/reader.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ SITEURL }}/" aria-label="{{ SITENAME }}: inicio">
+        <span class="brand-mark" aria-hidden="true">✳</span> {{ SITENAME }}
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="{{ SITEURL }}/#indice">Relatos</a>
+        <a href="{{ SITEURL }}/#coleccion">La colección</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <span>{{ SITENAME }}</span><span>{{ AUTHOR }}</span>
+  </footer>
+</body>
+</html>

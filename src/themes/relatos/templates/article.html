@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title|e }} — {{ SITENAME|e }}{% endblock %}
+{% block description %}{{ (article.metadata.get('subtitulo') or RELATOS_DESCRIPTION)|e }}{% endblock %}
+{% block content %}
+<header class="chapter-banner">
+  {% if article.metadata.get('banner') %}
+  <img class="banner-image" src="{{ SITEURL }}/{{ article.metadata.banner }}" alt="">
+  {% endif %}
+  <div class="banner-overlay"></div>
+  <div class="reading-width banner-content">
+    <p class="eyebrow">Relato // {{ article.date.strftime('%d/%m/%Y') }}{% if article.status == 'draft' %} // Borrador{% endif %}</p>
+    <h1>{{ article.title }}</h1>
+    {% if article.metadata.get('subtitulo') %}<p class="subtitle">{{ article.metadata.subtitulo }}</p>{% endif %}
+  </div>
+</header>
+{% if article.metadata.get('audio') %}
+<section class="reading-width audio-section" aria-labelledby="audio-heading">
+  <h2 id="audio-heading" class="eyebrow">Escuchar relato</h2>
+  {% set audio_url = SITEURL ~ '/' ~ article.metadata.audio %}
+  <audio controls preload="none" src="{{ audio_url|e }}" aria-label="Audiorelato: {{ article.title|e }}">
+    Tu navegador no permite reproducir audio.
+  </audio>
+  <p class="audio-fallback"><a href="{{ audio_url|e }}">Abrir archivo de audio</a></p>
+</section>
+{% endif %}
+<article class="reading-width prose" aria-label="Contenido de {{ article.title }}">
+  {{ article.content }}
+</article>
+<nav class="reading-width chapter-navigation" aria-label="Navegación del relato">
+  <div class="end-mark"><span>Fin del relato</span></div>
+  <a class="button index-link" href="{{ SITEURL }}/#indice">Todos los relatos</a>
+</nav>
+{% endblock %}
