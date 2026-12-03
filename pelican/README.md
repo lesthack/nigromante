@@ -34,6 +34,14 @@ SITEURL=https://ejemplo.com/novela make build
 
 Sin `SITEURL`, las rutas parten de la raíz del dominio, apropiado para la vista local y sitios publicados en `/`. Sirve `output/` mediante HTTP; abrir directamente los archivos con `file://` no está soportado.
 
+### GitHub Pages
+
+El workflow `.github/workflows/pages.yml`, situado en la raíz del repositorio, comprueba y publica el sitio automáticamente al subir cambios a `main`. También se puede ejecutar manualmente desde la pestaña **Actions**.
+
+Para activarlo, en el repositorio de GitHub abre **Settings → Pages → Build and deployment** y selecciona **GitHub Actions** como fuente. El workflow obtiene la URL pública de Pages, incluido el subdirectorio del repositorio, y genera el sitio en un entorno limpio. Para `lesthack/nigromante`, la dirección prevista es <https://lesthack.github.io/nigromante/>.
+
+La disponibilidad de Pages depende de la visibilidad del repositorio y del plan de GitHub. No se publican `output-dev/` ni los borradores.
+
 ## Editar la novela
 
 En `pelicanconf.py` puedes cambiar `SITENAME`, `AUTHOR`, `NOVEL_SUBTITLE`, `NOVEL_SYNOPSIS`, `NOVEL_COVER` y `NOVEL_COVER_ALT`. Las imágenes propias van en `content/images/`; usa rutas como `images/portada.jpg` en los metadatos.
