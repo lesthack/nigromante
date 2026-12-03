@@ -192,6 +192,8 @@ def test_stories_social_metadata_uses_banner_and_fallback(tmp_path):
     fallback = social_metadata(output / "relatos/sin-imagen/index.html")
 
     assert home["og:type"] == "website"
+    assert home["og:title"] == "Nigromante"
+    assert home["twitter:title"] == "Nigromante"
     assert home["og:url"] == base + "/"
     assert home["og:image"] == base + "/images/main.jpeg"
     home_html = (output / "index.html").read_text(encoding="utf-8")
@@ -199,7 +201,8 @@ def test_stories_social_metadata_uses_banner_and_fallback(tmp_path):
     assert home["twitter:card"] == "summary_large_image"
     assert home["twitter:image"] == home["og:image"]
     assert article["og:type"] == "article"
-    assert article["og:title"] == 'El "faro" & la noche — Nigromante'
+    assert article["og:title"] == 'El "faro" & la noche — Jorge Hernández'
+    assert article["twitter:title"] == article["og:title"]
     assert article["og:description"] == 'Una luz & "una sombra"'
     assert article["og:url"] == base + "/relatos/faro/"
     assert article["og:image"] == base + "/images/faro.jpg"

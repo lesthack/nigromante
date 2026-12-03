@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ SITENAME|e }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ RELATOS_DESCRIPTION|e }}{% endblock %}">
-  {% set social_title = article.title ~ ' — ' ~ SITENAME if article is defined else SITENAME %}
+  {% set social_title = article.title ~ ' — ' ~ AUTHOR if article is defined else SITENAME %}
   {% set social_description = (article.metadata.get('subtitulo') or RELATOS_DESCRIPTION) if article is defined else RELATOS_DESCRIPTION %}
   {% set social_image = (article.metadata.get('banner') or RELATOS_SOCIAL_IMAGE) if article is defined else RELATOS_SOCIAL_IMAGE %}
   {% set social_url = SITEURL ~ '/' ~ article.url if article is defined else SITEURL ~ '/' %}
