@@ -37,7 +37,7 @@ def test_site_order_navigation_drafts_and_subpath(tmp_path):
         "b.md": chapter("Primero", "primero", 1),
         "draft.md": chapter("Secreto", "secreto", 3, "draft"),
     }, "https://example.org/novela")
-    assert result.returncode == 0, result.stderr
+    assert result.returncode == 0, result.stdout + result.stderr
     index = (output / "index.html").read_text()
     assert index.index("Primero") < index.index("Segundo")
     assert "Secreto" not in index
@@ -49,6 +49,10 @@ def test_site_order_navigation_drafts_and_subpath(tmp_path):
     assert "capitulos/primero/" in second
     assert "Secreto" not in second
     assert not (output / "borradores/secreto/index.html").exists()
+    assert all(
+        "Texto de Secreto." not in path.read_text(encoding="utf-8")
+        for path in output.rglob("*.html")
+    )
     assert (output / "theme/css/reader.css").exists()
 
 

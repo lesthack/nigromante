@@ -26,6 +26,9 @@ TAGS_SAVE_AS = ""
 AUTHOR_SAVE_AS = ""
 CATEGORY_SAVE_AS = ""
 TAG_SAVE_AS = ""
+# Pelican 4.12 necesita una categoría también para renderizar borradores,
+# aunque no generemos páginas de categorías.
+DEFAULT_METADATA = {"category": "Novela"}
 FEED_ALL_ATOM = None
 CATEGORY_FEED_ATOM = None
 AUTHOR_FEED_ATOM = None
