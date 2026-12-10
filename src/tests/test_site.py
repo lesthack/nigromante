@@ -131,6 +131,24 @@ def test_stories_draft_preview_and_empty_catalog(tmp_path):
     assert "Secreto" not in index
 
 
+@pytest.mark.parametrize("config,content_dir", [
+    ("publishrelatosconf.py", "relatos"),
+    ("publishconf.py", "chapters"),
+])
+def test_single_line_breaks_are_kept(tmp_path, config, content_dir):
+    text = (
+        "Title: Saltos\nDate: 2026-01-01\nSlug: saltos\nOrden: 1\n"
+        "Status: published\n\n"
+        "Terminó la frase.\n—Empieza el diálogo —dijo.\n\nOtro párrafo.\n"
+    )
+    result, output = generate(tmp_path, {"saltos.md": text}, config=config, content_dir=content_dir)
+    assert result.returncode == 0, result.stdout + result.stderr
+    folder = "relatos" if content_dir == "relatos" else "capitulos"
+    html = (output / folder / "saltos/index.html").read_text(encoding="utf-8")
+    assert "<p>Terminó la frase.<br>\n—Empieza el diálogo —dijo.</p>" in html
+    assert "<p>Otro párrafo.</p>" in html
+
+
 @pytest.mark.parametrize("extension", ["mp3", "m4a", "mp4", "ogg", "wav", "opus"])
 def test_story_audio_is_optional_and_copied(tmp_path, extension):
     audio_path = f"audio/relato.{extension}"

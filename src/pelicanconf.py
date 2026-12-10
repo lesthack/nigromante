@@ -35,6 +35,17 @@ AUTHOR_FEED_ATOM = None
 AUTHOR_FEED_RSS = None
 TRANSLATION_FEED_ATOM = None
 DEFAULT_PAGINATION = False
+# Igual que la vista de Obsidian: un salto de línea simple se conserva al
+# publicar en lugar de unir las dos líneas en el mismo párrafo.
+MARKDOWN = {
+    "extension_configs": {
+        "markdown.extensions.codehilite": {"css_class": "highlight"},
+        "markdown.extensions.extra": {},
+        "markdown.extensions.meta": {},
+        "markdown.extensions.nl2br": {},
+    },
+    "output_format": "html5",
+}
 DISPLAY_PAGES_ON_MENU = False
 DELETE_OUTPUT_DIRECTORY = False
 
