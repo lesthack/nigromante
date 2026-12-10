@@ -117,7 +117,7 @@ Aquí empieza el capítulo.
 - `Volumen`, `Subtitulo` y `Banner` son opcionales. El banner es decorativo.
 - Para insertar una imagen desde el Markdown, utiliza por ejemplo `![Descripción]({static}/images/figura.jpg)`.
 
-La primera versión admite Markdown estándar. Las directivas `:::transmision`, `:::acotacion` y `:::nota` de `base/` todavía no están implementadas.
+La primera versión admite Markdown estándar con una excepción: un salto de línea simple se conserva como salto de línea, igual que en la vista de Obsidian, en lugar de unir las dos líneas en un mismo párrafo. Deja una línea en blanco para separar párrafos. Las directivas `:::transmision`, `:::acotacion` y `:::nota` de `base/` todavía no están implementadas.
 
 ## Pruebas
 
